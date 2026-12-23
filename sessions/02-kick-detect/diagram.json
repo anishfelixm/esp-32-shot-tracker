@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Anish Mathias",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -22, "left": -52.24, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": 12.58,
+      "left": 127.72,
+      "rotate": 270,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "h0" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
